@@ -1,0 +1,10 @@
+# Normalize line endings to LF in the repo, check out with CRLF on Windows.
+# Keeps diffs clean and avoids "LF will be replaced by CRLF" noise.
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.svg text eol=lf
+*.png binary

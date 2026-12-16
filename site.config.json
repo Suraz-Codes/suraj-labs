@@ -1,0 +1,58 @@
+{
+  "site": {
+    "name": "Suraj Labs",
+    "mark": "SL",
+    "tagline": "AI tools & plugins I actually use",
+    "eyebrow": "Personal collection",
+    "author": "Suraj Chaudhary",
+    "twitter": "surajchaudhary",
+    "url": "https://www.surajchaudhary.com.np",
+    "description": "A hand-tested collection of AI tools, plugins and workflows worth your time — honest notes, setup guides, and no vendor hype.",
+    "hero_title": "AI tools and plugins worth your time.",
+    "hero_sub": "I install, test and break things so you don't have to. Every tool listed here has been used in real projects, with honest notes on what works, what doesn't, and whether the free tier is enough.",
+    "footer_note": "Independent notes on AI tooling. No vendor paid for these reviews.",
+    "theme": "#6366f1",
+    "og_image": "https://www.surajchaudhary.com.np/og-default.png",
+    "reader_count": 0,
+    "cta_title": "Get new tools in your inbox",
+    "cta_sub": "One short email when something worth your time lands. No spam, unsubscribe anytime.",
+    "cta_note": "Free forever. Join 0 readers.",
+    "affiliate_note": "This is an affiliate link. If you buy through it I may earn a commission at no extra cost to you."
+  },
+  "nav": [
+    { "href": "/tools/", "label": "Tools", "icon": "tools" },
+    { "href": "/plugins/", "label": "Plugins", "icon": "plug" },
+    { "href": "/blog/", "label": "Articles", "icon": "blog" },
+    { "href": "/about/", "label": "About", "icon": "about" }
+  ],
+  "ads": {
+    "adsense_id": ""
+  },
+  "affiliates": {
+    "hostinger": {
+      "label": "Hostinger",
+      "url": "https://www.hostinger.com/affiliates?REFERRALCODE=YOURCODE",
+      "note": "Hostinger is where I host my own sites. Fast, cheap, and the free tier is genuinely usable."
+    },
+    "cloudflare": {
+      "label": "Cloudflare",
+      "url": "https://www.cloudflare.com/",
+      "note": "Cloudflare handles DNS, SSL and caching for this site. Free tier is more than enough."
+    },
+    "notion": {
+      "label": "Notion",
+      "url": "https://www.notion.so/?ref=YOURCODE",
+      "note": "Notion is where I keep every spec, note and project file. The free plan is enough for most people."
+    },
+    "cursor": {
+      "label": "Cursor",
+      "url": "https://cursor.com/",
+      "note": "Cursor is my daily editor. The AI features actually change how I work, not just autocomplete."
+    },
+    "nordvpn": {
+      "label": "NordVPN",
+      "url": "https://nordvpn.com/affiliate?ref=YOURCODE",
+      "note": "A VPN is worth having if you work on public Wi-Fi or do any security testing from home."
+    }
+  }
+}
