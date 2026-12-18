@@ -23,7 +23,11 @@ Thumbs.db
 
 # Deployment credentials and local state
 .cf_manifest.json
+.cf_source
 .gh_login
+.gh_repo
+.gh_repo_id
+.gh_token
 token.txt
 *.token
 
