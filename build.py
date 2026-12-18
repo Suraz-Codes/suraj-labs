@@ -748,9 +748,31 @@ def build():
     <p class="empty" id="collection-empty" hidden>Nothing here yet.</p>
   </div>
 </section>""" % (escape(title), escape(desc), cards)
+        url = SITE["url"].rstrip("/") + "/" + base.strip("/").replace("/index.html", "") + "/"
+        item_list = [{
+            "@type": "ListItem",
+            "position": i + 1,
+            "name": m.get("title", s),
+            "url": SITE["url"].rstrip("/") + "/" + base.strip("/").replace("/index.html", "") + "/" + s + "/",
+        } for i, (s, m, _) in enumerate(items)]
+        col_jsonld = json.dumps({
+            "@context": "https://schema.org",
+            "@graph": [
+                {"@type": "CollectionPage", "@id": url, "url": url, "name": title,
+                 "description": desc, "inLanguage": "en",
+                 "isPartOf": {"@id": SITE["url"].rstrip("/") + "/"},
+                 "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+                     {"@type": "ListItem", "position": 1, "name": "Home",
+                      "item": SITE["url"].rstrip("/") + "/"},
+                     {"@type": "ListItem", "position": 2, "name": title, "item": url},
+                 ]}},
+                {"@type": "ItemList", "name": title, "itemListElement": item_list},
+            ],
+        }, indent=2)
         write(base, layout({"title": title, "description": desc,
-                            "url": SITE["url"].rstrip("/") + "/" + base.strip("/").replace("/index.html", "") + "/",
-                            "og_image": SITE["og_image"]}, active, body))
+                            "url": url,
+                            "og_image": SITE["og_image"],
+                            "jsonld": col_jsonld}, active, body))
 
     collection_page("AI Tools", SITE.get("tools_desc", ""), published_tools, "tool", "/tools/", "tools/index.html")
     collection_page("Plugins", SITE.get("plugins_desc", ""), published_plugins, "plugin", "/plugins/", "plugins/index.html")
@@ -891,11 +913,29 @@ def build():
 </article>""" % (escape(m.get("title", s)),
                  ('<p class="lede">%s</p>' % escape(m.get("description", ""))) if m.get("description") else "",
                  html)
+        purl = SITE["url"].rstrip("/") + "/" + s + "/"
+        page_jsonld = json.dumps({
+            "@context": "https://schema.org",
+            "@graph": [
+                {"@type": "WebPage", "@id": purl, "url": purl,
+                 "name": m.get("title", s), "description": m.get("description", ""),
+                 "inLanguage": "en",
+                 "isPartOf": {"@id": SITE["url"].rstrip("/") + "/"},
+                 "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+                     {"@type": "ListItem", "position": 1, "name": "Home",
+                      "item": SITE["url"].rstrip("/") + "/"},
+                     {"@type": "ListItem", "position": 2, "name": m.get("title", s), "item": purl},
+                 ]}},
+                {"@type": "Person", "@id": SITE["url"].rstrip("/") + "/#author",
+                 "name": SITE["author"], "url": SITE["url"].rstrip("/") + "/about/"},
+            ],
+        }, indent=2)
         write(s + "/index.html", layout({
             "title": m.get("title", s),
             "description": m.get("description", ""),
-            "url": SITE["url"].rstrip("/") + "/" + s + "/",
+            "url": purl,
             "og_image": m.get("image", SITE["og_image"]),
+            "jsonld": page_jsonld,
         }, "/" + s, body))
 
     # ---- tag pages ----
@@ -912,11 +952,26 @@ def build():
 </div></section>
 <section class="section"><div class="wrap"><div class="grid grid-3">%s</div></div></section>""" % (
             escape(info["name"]), len(info["items"]), escape(info["name"]), cards)
+        turl = SITE["url"].rstrip("/") + "/tag/%s/" % slug
+        tag_jsonld = json.dumps({
+            "@context": "https://schema.org",
+            "@graph": [
+                {"@type": "CollectionPage", "@id": turl, "url": turl,
+                 "name": "Tag: %s" % info["name"], "inLanguage": "en",
+                 "description": "Articles and tools tagged %s." % info["name"],
+                 "isPartOf": {"@id": SITE["url"].rstrip("/") + "/"}},
+                {"@type": "ItemList", "name": info["name"], "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1, "name": m.get("title", s),
+                     "url": SITE["url"].rstrip("/") + "/" + s + "/"}
+                    for i, (s, m, _) in enumerate(info["items"])]},
+            ],
+        }, indent=2)
         write("tag/%s/index.html" % slug, layout({
             "title": "Tag: %s" % info["name"],
             "description": "Articles and tools tagged %s." % info["name"],
-            "url": SITE["url"].rstrip("/") + "/tag/%s/" % slug,
+            "url": turl,
             "og_image": SITE["og_image"],
+            "jsonld": tag_jsonld,
         }, "", body))
 
     # ---- sitemap ----
@@ -989,6 +1044,13 @@ def build():
         "description": "That page does not exist.",
         "url": SITE["url"].rstrip("/") + "/404.html",
         "og_image": SITE["og_image"],
+        "jsonld": json.dumps({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": "Page not found",
+            "url": SITE["url"].rstrip("/") + "/404.html",
+            "isPartOf": {"@id": SITE["url"].rstrip("/") + "/"},
+        }, indent=2),
     }, "", """<section class="page-head"><div class="wrap">
   <h1>404 &mdash; page not found</h1>
   <p class="lede">That link is broken or the page moved.</p>

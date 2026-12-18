@@ -20,3 +20,12 @@ Thumbs.db
 .env
 *.key
 *.pem
+
+# Deployment credentials and local state
+.cf_manifest.json
+.gh_login
+token.txt
+*.token
+
+# Logs
+*.log
